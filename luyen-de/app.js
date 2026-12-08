@@ -112,7 +112,7 @@ function renderQuestion(){
   const corr=been&&learn&&i===q.answer?' correct':'';
   const bad=been&&learn&&i===pick&&i!==q.answer?' wrong':'';
   const content=q.under?marked(opt,q.under[i]):clickable(opt);
-  return '<div class="choice'+s+corr+bad+'" tabindex="0" role="button" aria-pressed="'+(pick===i)+'" data-opt="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><div class="choiceText">'+content+'</div></div>'
+  return '<div class="choice'+s+corr+bad+'" tabindex="0" role="button" aria-pressed="'+(pick===i)+'" data-opt="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><div class="choiceText">'+content+'</div><span class="pickHint" aria-hidden="true">✓ Chọn</span></div>'
  }).join('');
  const f=$('feedback');f.classList.toggle('hidden',!(been&&learn));
  if(been&&learn){
