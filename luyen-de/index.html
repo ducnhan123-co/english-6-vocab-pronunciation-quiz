@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Luyện đề học kỳ I Tiếng Anh 6 Global Success: 4 đề trắc nghiệm tự biên soạn, chấm điểm và bấm từ tiếng Anh để xem nghĩa.">
+<title>Luyện đề cuối HKI · English 6</title>
+<link rel="stylesheet" href="./style.css?v=3">
+</head>
+<body>
+<div class="shell">
+<header class="header">
+  <div class="brand"><span class="logo">EN</span><div><strong>English 6 <span class="accent">Studio</span></strong><small>Ôn tập cuối học kỳ I · 2026–2027</small></div></div>
+  <nav class="topnav" aria-label="Các phần học">
+    <a href="../#tu-vung">📚 Từ vựng &amp; họ từ</a>
+    <a href="../#quiz">🧠 Phát âm &amp; trọng âm gốc</a>
+    <a class="navCurrent" href="./">📝 Luyện đề HKI</a>
+  </nav>
+</header>
+
+<main>
+<section id="intro" class="stage">
+ <div class="hero">
+   <div class="eyebrow">✦ HỌC TỪ ĐỀ · THỰC HÀNH CÓ GIẢI THÍCH</div>
+   <h1>Luyện đề <span class="accent">Tiếng Anh 6</span><br>cuối học kỳ I</h1>
+   <p class="lead">Bộ câu hỏi mới theo dạng đề Global Success: phát âm, trọng âm, ngữ pháp, từ vựng, word form, đọc hiểu và viết lại câu. <b>Chạm vào bất kỳ từ tiếng Anh để xem nghĩa.</b></p>
+   <div class="stats">
+     <div class="stat"><strong>4</strong><span>Đề luyện riêng</span></div>
+     <div class="stat"><strong>100</strong><span>Câu trắc nghiệm</span></div>
+     <div class="stat"><strong>7</strong><span>Nhóm kiến thức</span></div>
+   </div>
+ </div>
+ <div class="introGrid">
+  <div class="panel">
+   <h2><span class="circleIndex">1</span> Chọn bài luyện</h2>
+   <div id="setCards" class="setCards" aria-label="Chọn bộ câu hỏi"></div>
+   <div id="setDescription" class="setDescription"></div>
+  </div>
+  <div class="panel">
+    <h2><span class="circleIndex">2</span> Cách luyện</h2>
+    <div class="fields">
+      <label for="mode">Chế độ</label>
+      <select id="mode">
+       <option value="learn">Học &amp; chữa ngay sau khi chọn</option>
+       <option value="exam">Thi thử · Chấm khi nộp bài</option>
+      </select>
+      <label for="duration">Thời gian</label>
+      <select id="duration">
+       <option value="0">Không giới hạn</option>
+       <option value="20">20 phút</option><option value="30" selected>30 phút</option>
+       <option value="40">40 phút</option><option value="50">50 phút</option><option value="60">60 phút</option>
+      </select>
+      <label class="checkLabel"><input id="glossEnabled" type="checkbox" checked><span>Cho phép <b>chạm từ để xem nghĩa tiếng Việt</b></span></label>
+      <label class="checkLabel"><input id="speakEnabled" type="checkbox" checked><span>Cho phép nghe phát âm bằng giọng máy</span></label>
+    </div>
+    <button id="start" class="btn primary wide">Bắt đầu luyện đề <span aria-hidden="true">→</span></button>
+    <p class="small muted">Kết quả được tính theo lần chọn đầu tiên. Có thể luyện lại những câu sai sau khi nộp.</p>
+  </div>
+ </div>
+ <div class="panel infoPanel">
+  <h3>📌 Cách dùng với Khánh</h3>
+  <p>Chọn <b>Học &amp; chữa ngay</b> khi học cùng gia sư; chọn <b>Thi thử</b> nếu muốn tự làm độc lập. Chạm vào từ tiếng Anh ở câu hỏi, đáp án hoặc bài đọc để xem nghĩa và nghe cách phát âm. Bấm vào phần trống của đáp án để chọn đáp án đó.</p>
+  <p class="small muted"><b>Nguồn học liệu:</b> Dạng câu hỏi tham khảo danh mục đề HKI Tiếng Anh 6 Global Success của Loigiaihay và đề cương 2026–2027 của học sinh; 100 câu luyện ở đây do gia sư biên soạn mới, không sao chép đề trên Loigiaihay và không phải đề chính thức của nhà trường.</p>
+ </div>
+</section>
+<section id="quiz" class="stage hidden">
+  <div class="quizBar">
+    <div><span id="modeBadge" class="eyebrow">LUYỆN ĐỀ</span><h2 id="quizTitle">Đề 1</h2></div>
+    <div class="quizRight"><div class="timer" id="timer">30:00</div><button id="goHome" class="btn outline smallbtn">↩ Đổi đề</button></div>
+  </div>
+  <div class="progressBox"><div class="progressMeta"><span id="qProgress">Câu 1/25</span><span id="answeredCount">0 đã làm</span></div><div class="progressTrack"><div id="progressBar"></div></div></div>
+  <div class="workGrid">
+   <div class="panel questionPanel">
+    <div class="questionTop"><span id="topicTag" class="pill">Ngữ pháp</span><span id="qNo" class="small muted">Câu 1</span></div>
+    <div id="passageWrap" class="passageWrap hidden"></div>
+    <h3 id="questionText" class="questionText"></h3>
+    <p id="questionHint" class="hintText">Chạm vào từ để xem nghĩa • Chọn 1 đáp án đúng</p>
+    <div id="options" class="options" aria-label="Chọn câu trả lời"></div>
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+    <div class="questionActions">
+      <button id="prev" class="btn outline">← Câu trước</button>
+      <button id="flag" class="btn outline">☆ Đánh dấu ôn lại</button>
+      <button id="next" class="btn primary">Câu tiếp →</button>
+    </div>
+   </div>
+   <aside class="panel sidebar">
+    <h3>Bản đồ câu hỏi</h3><p class="small muted">Chạm vào số để chuyển câu. Ô được tô màu là câu đã chọn đáp án.</p>
+    <div id="numberGrid" class="numberGrid"></div>
+    <div class="legend"><span><i class="dot answered"></i>Đã làm</span><span><i class="dot flagged"></i>Cần xem lại</span><span><i class="dot empty"></i>Chưa làm</span></div>
+    <button id="submit" class="btn primary wide">Nộp bài &amp; xem kết quả</button>
+    <div class="tip"><b>💡 Mẹo học:</b> Đọc cả câu trước khi chọn, nhìn dấu hiệu thời gian, xác định từ loại và ý nghĩa câu.</div>
+   </aside>
+  </div>
+</section>
+<section id="result" class="stage hidden">
+  <div class="panel resultsPanel">
+    <div class="eyebrow">✦ KẾT QUẢ BÀI LUYỆN</div><h1 id="resultTitle">Hoàn thành!</h1>
+    <div class="resultsMain"><div><div class="score" id="score">0/25</div><div id="resultNote" class="muted"></div></div><div class="metrics" id="metrics"></div></div>
+    <div class="resultButtons"><button id="retryWrong" class="btn primary">↻ Luyện lại câu sai</button><button id="retryAll" class="btn outline">Làm lại đề</button><button id="backHome" class="btn outline">Chọn đề khác</button></div>
+  </div>
+  <div class="panel" style="margin-top:20px"><div class="reviewHead"><h2>Xem lại từng câu</h2><select id="resultFilter"><option value="all">Tất cả</option><option value="wrong">Sai / chưa làm</option><option value="right">Đúng</option></select></div><div id="reviewItems"></div></div>
+</section>
+</main>
+<footer class="footer">Ôn thi Tiếng Anh 6 · Bộ luyện tự biên soạn cho học sinh · <a href="https://loigiaihay.com/de-thi-hoc-ki-1-tieng-anh-6-global-success-e28885.html" target="_blank" rel="noopener">Nguồn tham khảo dạng đề: Loigiaihay</a> · <a href="../">Quay lại từ vựng</a></footer>
+</div>
+<div id="glossPopup" class="glossPopup hidden" role="dialog" aria-label="Tra nghĩa từ vựng" aria-live="polite"><div class="glossTop"><div><span id="glossWord" class="glossWord"></span><span id="glossPOS" class="glossPOS"></span></div><button id="glossClose" class="iconbtn" aria-label="Đóng nghĩa từ">✕</button></div><div id="glossMeaning" class="glossMeaning"></div><div class="glossActions"><button id="glossSpeak" class="btn outline smallbtn">🔊 Nghe phát âm</button><a class="tinyLink" href="../#tu-vung">📚 Tab từ vựng</a></div></div>
+<script src="./questions.js?v=3"></script><script src="./lexicon.js?v=3"></script><script src="./app.js?v=3"></script>
+</body></html>
