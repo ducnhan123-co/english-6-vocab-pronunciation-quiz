@@ -86,7 +86,7 @@ function start(setId=chosen,override=null){
  session={setId,ids:s.map(q=>q.id),mode:override?'learn':$('mode').value,duration:override?0:Number($('duration').value),deadline:0,answers:{},flagged:[],idx:0,ended:false,started:Date.now(),timerExpired:false};
  session.deadline=session.duration?Date.now()+session.duration*60000:0;
  showGloss=$('glossEnabled').checked;allowSpeak=$('speakEnabled').checked;
- persist();section('quiz');renderQuestion();startTimer();
+ persist();if(window.history&&location.hash!=='#dang-lam')history.pushState({englishPractice:true},'',location.pathname+location.search+'#dang-lam');section('quiz');renderQuestion();startTimer();
 }
 function activeList(){if(!session)return[];const map=new Map(ALL.map(q=>[q.id,q]));return session.ids.map(id=>map.get(id)).filter(Boolean)}
 function current(){return activeList()[session.idx]}
@@ -165,14 +165,31 @@ function renderReview(){
  return '<article class="reviewItem">'+title+'<h3>'+clickable(q.stem)+'</h3>'+(q.passage?'<p class="small">'+clickable(q.passage)+'</p>':'')+'<p class="'+(isOK?'correctText':'givenWrong')+'">Em chọn: '+clickable(given)+'</p><p class="correctText">Đúng: '+String.fromCharCode(65+q.answer)+'. '+clickable(q.options[q.answer])+'</p><p><b>Giải thích:</b> '+esc(q.explain)+'</p></article>';
  }).join('')||'<p class="muted">Không có câu nào thuộc nhóm này.</p>';
 }
-function toHome(){clearInterval(ticker);section('intro');drawSets()}
+function toHome(){
+ clearInterval(ticker);
+ if(window.history&&location.hash==='#dang-lam')history.replaceState({practiceHome:true},'',location.pathname+location.search);
+ section('intro');drawSets();showResume();
+}
+function showResume(){
+ const has=session&&!session.ended&&session.ids&&session.ids.length;
+ $('resumePractice').classList.toggle('hidden',!has);
+ if(has)$('resumePractice').textContent='↩ Tiếp tục bài dở ('+Object.keys(session.answers||{}).length+'/'+session.ids.length+' câu)';
+}
+function resumeActive(){
+ if(!session||session.ended)return;
+ showGloss=$('glossEnabled').checked;allowSpeak=$('speakEnabled').checked;
+ if(window.history&&location.hash!=='#dang-lam')history.pushState({englishPractice:true},'',location.pathname+location.search+'#dang-lam');
+ section('quiz');renderQuestion();startTimer();
+}
+$('resumePractice').onclick=resumeActive;
+window.addEventListener('popstate',()=>{if(session&&!$('intro').classList.contains('hidden'))toHome()});
 $('setCards').addEventListener('click',e=>{}); // các nút lựa chọn được gắn trực tiếp khi render
 $('start').onclick=()=>start();
 $('prev').onclick=()=>goto(session.idx-1);
 $('next').onclick=()=>goto(session.idx===activeList().length-1?0:session.idx+1);
 $('flag').onclick=()=>{const q=current();const i=session.flagged.indexOf(q.id);if(i<0)session.flagged.push(q.id);else session.flagged.splice(i,1);persist();renderQuestion()};
 $('submit').onclick=()=>finish(false);
-$('goHome').onclick=()=>{if(answered()&&!confirm('Rời đề đang làm? Bài này sẽ vẫn được lưu để tham khảo nhưng em phải chọn Bắt đầu để làm lại.'))return;toHome()};
+$('goHome').onclick=toHome;$('quizChoose').onclick=toHome;
 $('retryWrong').onclick=()=>{const bad=activeList().filter(q=>session.answers[q.id]!==q.answer);if(bad.length)start('review',bad)};
 $('retryAll').onclick=()=>{const id=session.setId;if(id==='review'){chosen='exam1';start('exam1')}else{chosen=id;start(id)}};
 $('backHome').onclick=toHome;
@@ -196,8 +213,9 @@ $('glossClose').onclick=closeGloss;
 $('glossSpeak').onclick=()=>{if(glossToken)speak(glossToken)};
 const customSet=qs.get('set');if(customSet&&getSet(customSet).id===customSet)chosen=customSet;
 drawSets();showGloss=$('glossEnabled').checked;allowSpeak=$('speakEnabled').checked;
-try{const old=JSON.parse(localStorage.getItem(storageKey)||'null');if(old&&old.ids&&old.ids.length&&!old.ended&&old.started&&Date.now()-old.started<8*3600*1000){
- const resume=document.createElement('button');resume.className='btn outline wide';resume.textContent='↩ Tiếp tục bài đang làm ('+Object.keys(old.answers||{}).length+'/'+old.ids.length+' câu)';$('start').insertAdjacentElement('afterend',resume);
- resume.onclick=()=>{const knownIds=new Set(ALL.map(q=>q.id));if(!old.ids.every(x=>knownIds.has(x))){resume.remove();return}session=old;showGloss=$('glossEnabled').checked;allowSpeak=$('speakEnabled').checked;section('quiz');renderQuestion();startTimer()};
-}}catch(e){}
+try{
+ const old=JSON.parse(localStorage.getItem(storageKey)||'null');
+ const knownIds=new Set(ALL.map(q=>q.id));
+ if(old&&Array.isArray(old.ids)&&old.ids.length&&!old.ended&&old.ids.every(x=>knownIds.has(x))&&old.started&&Date.now()-old.started<8*3600*1000){session=old;showResume()}
+}catch(e){}
 })();
