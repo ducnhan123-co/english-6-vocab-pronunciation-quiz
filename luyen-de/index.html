@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0b1020">
 <meta name="description" content="Luyện đề học kỳ I Tiếng Anh 6 Global Success: 4 đề trắc nghiệm tự biên soạn, chấm điểm và bấm từ tiếng Anh để xem nghĩa.">
 <title>Luyện đề cuối HKI · English 6</title>
-<link rel="stylesheet" href="./style.css?v=20261208d">
+<link rel="stylesheet" href="./style.css?v=20261209e">
 </head>
 <body>
 <div class="shell">
@@ -53,7 +53,7 @@
       <label class="checkLabel"><input id="glossEnabled" type="checkbox" checked><span>Cho phép <b>chạm từ để xem nghĩa tiếng Việt</b></span></label>
       <label class="checkLabel"><input id="speakEnabled" type="checkbox" checked><span>Cho phép nghe phát âm bằng giọng máy</span></label>
     </div>
-    <button id="start" class="btn primary wide">Bắt đầu luyện đề <span aria-hidden="true">→</span></button>
+    <button id="start" class="btn primary wide">Bắt đầu luyện đề <span aria-hidden="true">→</span></button><button id="resumePractice" class="btn outline wide hidden" type="button">↩ Tiếp tục bài đang làm</button>
     <p class="small muted">Kết quả được tính theo lần chọn đầu tiên. Có thể luyện lại những câu sai sau khi nộp.</p>
   </div>
  </div>
@@ -66,7 +66,7 @@
 <section id="quiz" class="stage hidden">
   <div class="quizBar">
     <div><span id="modeBadge" class="eyebrow">LUYỆN ĐỀ</span><h2 id="quizTitle">Đề 1</h2></div>
-    <div class="quizRight"><div class="timer" id="timer">30:00</div><button id="goHome" class="btn outline smallbtn">↩ Đổi đề</button></div>
+    <div class="quizRight"><div class="timer" id="timer">30:00</div><button id="goHome" class="btn outline smallbtn">🏠 Về chọn dạng</button></div>
   </div>
   <div class="progressBox"><div class="progressMeta"><span id="qProgress">Câu 1/25</span><span id="answeredCount">0 đã làm</span></div><div class="progressTrack"><div id="progressBar"></div></div></div>
   <div class="workGrid">
@@ -87,7 +87,7 @@
     <h3>Bản đồ câu hỏi</h3><p class="small muted">Chạm vào số để chuyển câu. Ô được tô màu là câu đã chọn đáp án.</p>
     <div id="numberGrid" class="numberGrid"></div>
     <div class="legend"><span><i class="dot answered"></i>Đã làm</span><span><i class="dot flagged"></i>Cần xem lại</span><span><i class="dot empty"></i>Chưa làm</span></div>
-    <button id="submit" class="btn primary wide">Nộp bài &amp; xem kết quả</button>
+    <button id="submit" class="btn primary wide">Nộp bài &amp; xem kết quả</button><button id="quizChoose" class="btn outline wide" type="button">↩ Chọn dạng bài khác</button>
     <div class="tip"><b>💡 Mẹo học:</b> Đọc cả câu trước khi chọn, nhìn dấu hiệu thời gian, xác định từ loại và ý nghĩa câu.</div>
    </aside>
   </div>
@@ -96,7 +96,7 @@
   <div class="panel resultsPanel">
     <div class="eyebrow">✦ KẾT QUẢ BÀI LUYỆN</div><h1 id="resultTitle">Hoàn thành!</h1>
     <div class="resultsMain"><div><div class="score" id="score">0/25</div><div id="resultNote" class="muted"></div></div><div class="metrics" id="metrics"></div></div>
-    <div class="resultButtons"><button id="retryWrong" class="btn primary">↻ Luyện lại câu sai</button><button id="retryAll" class="btn outline">Làm lại đề</button><button id="backHome" class="btn outline">Chọn đề khác</button></div>
+    <div class="resultButtons"><button id="retryWrong" class="btn primary">↻ Luyện lại câu sai</button><button id="retryAll" class="btn outline">Làm lại đề</button><button id="backHome" class="btn outline">🏠 Chọn dạng bài khác</button></div>
   </div>
   <div class="panel" style="margin-top:20px"><div class="reviewHead"><h2>Xem lại từng câu</h2><select id="resultFilter"><option value="all">Tất cả</option><option value="wrong">Sai / chưa làm</option><option value="right">Đúng</option></select></div><div id="reviewItems"></div></div>
 </section>
@@ -104,5 +104,5 @@
 <footer class="footer">Ôn thi Tiếng Anh 6 · Bộ luyện tự biên soạn cho học sinh · <a href="https://loigiaihay.com/de-thi-hoc-ki-1-tieng-anh-6-global-success-e28885.html" target="_blank" rel="noopener">Nguồn tham khảo dạng đề: Loigiaihay</a> · <a href="../">Quay lại từ vựng</a></footer>
 </div>
 <div id="glossPopup" class="glossPopup hidden" role="dialog" aria-label="Tra nghĩa từ vựng" aria-live="polite"><div class="glossTop"><div><span id="glossWord" class="glossWord"></span><span id="glossPOS" class="glossPOS"></span></div><button id="glossClose" class="iconbtn" aria-label="Đóng nghĩa từ">✕</button></div><div id="glossMeaning" class="glossMeaning"></div><div class="glossActions"><button id="glossSpeak" class="btn outline smallbtn">🔊 Nghe phát âm</button><a class="tinyLink" href="../#tu-vung">📚 Tab từ vựng</a></div></div>
-<script src="./questions.js?v=20261208d"></script><script src="./lexicon.js?v=20261208d"></script><script src="./app.js?v=20261208d"></script>
+<script src="./questions.js?v=20261209e"></script><script src="./lexicon.js?v=20261209e"></script><script src="./app.js?v=20261209e"></script>
 </body></html>
