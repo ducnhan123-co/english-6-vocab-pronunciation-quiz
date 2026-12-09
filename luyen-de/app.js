@@ -182,7 +182,7 @@ function resumeActive(){
  section('quiz');renderQuestion();startTimer();
 }
 $('resumePractice').onclick=resumeActive;
-window.addEventListener('popstate',()=>{if(session&&!$('intro').classList.contains('hidden'))toHome()});
+window.addEventListener('popstate',()=>{if(session&&$('intro').classList.contains('hidden'))toHome()});
 $('setCards').addEventListener('click',e=>{}); // các nút lựa chọn được gắn trực tiếp khi render
 $('start').onclick=()=>start();
 $('prev').onclick=()=>goto(session.idx-1);
